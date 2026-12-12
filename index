@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terima Kasih Teman Terbaik — Akhir Tahun 2026</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar belakang gelap lembut (#120d10) */
+        body {
+            background-color: #120d10;
+            background-image: radial-gradient(circle at 50% 0%, #26161c 0%, #120d10 70%);
+            color: #fbf6ee;
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .cream-sheet {
+            background-color: #fbf6ee;
+            color: #23191c;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(216, 180, 103, 0.35);
+        }
+
+        /* Perspektif 3D Amplop Merah Marun Gelap (#5c1824) & Emas (#d8b467) */
+        .perspective-container {
+            perspective: 1200px;
+        }
+
+        .envelope-wrapper {
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-5px) scale(1.01);
+        }
+
+        .flap-top {
+            clip-path: polygon(0 0, 100% 0, 50% 56%);
+            transform-origin: top;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s;
+        }
+
+        .envelope-open .flap-top {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .pocket-left {
+            clip-path: polygon(0 0, 52% 52%, 0 100%);
+        }
+
+        .pocket-right {
+            clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+        }
+
+        .pocket-bottom {
+            clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+        }
+
+        /* Segel Emas (#d8b467) */
+        .wax-seal {
+            background: radial-gradient(circle at 30% 30%, #ebd296, #d8b467 65%, #997834 100%);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 2px 4px rgba(255, 255, 255, 0.65);
+            transition: all 0.45s ease;
+        }
+
+        .envelope-open .wax-seal {
+            opacity: 0;
+            transform: scale(0.5) translateY(-16px);
+            pointer-events: none;
+        }
+
+        .letter-reveal {
+            animation: cardEntrance 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes cardEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(24px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+    </style>
+</head>
+<body class="relative flex flex-col justify-between selection:bg-[#d8b467]/30 selection:text-[#fbf6ee]">
+
+    <!-- Canvas Partikel Kembang Api Emas Lembut -->
+    <canvas id="fireworksCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Header Sederhana -->
+    <header class="relative z-20 w-full max-w-3xl mx-auto px-4 pt-6 pb-2 flex items-center justify-center">
+        <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium tracking-widest uppercase text-[#d8b467]">
+            <span class="inline-block w-2 h-2 rounded-full bg-[#d8b467]"></span>
+            <span>Menutup 2026 &rarr; Menyambut 2027</span>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-6 sm:py-10 w-full max-w-3xl mx-auto">
+
+        <!-- TAMPILAN 1: AMPLOP 3D INTERAKTIF -->
+        <div id="envelopeStage" class="w-full flex flex-col items-center text-center">
+            <div class="mb-6 space-y-2">
+                <p class="text-xs sm:text-sm uppercase tracking-[0.24em] text-[#d8b467] font-medium">Sebuah Surat Kecil Untukmu</p>
+                <h1 class="font-serif text-2xl sm:text-4xl font-bold text-[#fbf6ee]">
+                    <!-- [EDIT DI SINI]: Ganti nama teman terbaik Anda pada sampul amplop -->
+                    Untuk <span class="text-[#d8b467] italic">Teman Terbaikku (apriii)</span>
+                </h1>
+            </div>
+
+            <!-- Amplop Merah Marun Gelap (#5c1824) & Aksen Emas (#d8b467) -->
+            <div class="perspective-container w-full max-w-[350px] sm:max-w-[430px] my-2">
+                <div id="envelopeBox" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Buka amplop ucapan"
+                    class="envelope-wrapper relative w-full aspect-[16/10] bg-[#46111b] rounded-2xl border border-[#d8b467]/60 shadow-[0_24px_55px_-12px_rgba(0,0,0,0.85)] cursor-pointer overflow-hidden select-none group">
+
+                    <!-- Bingkai Emas Tipis -->
+                    <div class="absolute inset-2.5 border border-[#d8b467]/35 rounded-xl pointer-events-none z-20"></div>
+
+                    <!-- Intipan Kertas Krem (#fbf6ee) di Dalam Amplop -->
+                    <div class="absolute inset-x-6 top-4 bottom-4 cream-sheet rounded-lg flex flex-col items-center justify-center p-4 z-0 transition-transform duration-500 group-hover:-translate-y-1.5">
+                        <span class="text-[10px] uppercase tracking-widest text-[#7d5a1b] font-bold">2026 &bull; 2027</span>
+                        <p class="font-serif text-sm sm:text-base font-bold text-[#23191c] mt-1">Untuk Teman Terbaik</p>
+                    </div>
+
+                    <!-- Lipatan Amplop Merah Marun Gelap (#5c1824) -->
+                    <div class="pocket-left absolute inset-0 bg-[#4e131e] z-10"></div>
+                    <div class="pocket-right absolute inset-0 bg-[#4e131e] z-10"></div>
+                    <div class="pocket-bottom absolute inset-0 bg-[#5c1824] border-t border-[#d8b467]/45 z-10"></div>
+
+                    <!-- Tutup Amplop Atas -->
+                    <div class="flap-top absolute inset-0 bg-gradient-to-b from-[#6b1d2b] to-[#4b121c] z-20"></div>
+
+                    <!-- Segel Emas (#d8b467) -->
+                    <div class="wax-seal absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 w-16 h-16 sm:w-18 sm:h-18 rounded-full flex flex-col items-center justify-center border border-[#fbf6ee]/75 group-hover:scale-105">
+                        <i data-lucide="mail-open" class="w-5 h-5 sm:w-6 sm:h-6 text-[#23191c]"></i>
+                        <span class="text-[9px] font-bold tracking-wider uppercase text-[#23191c] mt-0.5">Buka</span>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" onclick="openEnvelope()"
+                class="mt-6 inline-flex items-center gap-2 text-xs sm:text-sm text-[#fbf6ee] hover:text-[#d8b467] transition-colors bg-[#5c1824]/50 hover:bg-[#5c1824]/80 px-5 py-2.5 rounded-full border border-[#d8b467]/40">
+                <i data-lucide="sparkles" class="w-4 h-4 text-[#d8b467]"></i>
+                <span>pengen liat?. klik ya</span>
+            </button>
+        </div>
+
+        <!-- TAMPILAN 2: KERTAS SURAT KREM HANGAT (#fbf6ee) & GALERI KENANGAN -->
+        <article id="cardStage" class="hidden w-full letter-reveal">
+            <div class="cream-sheet rounded-3xl p-6 sm:p-10 md:p-12">
+
+                <!-- Penanda Waktu & Kebersamaan -->
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#23191c]/15 pb-4 mb-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#5c1824] text-[#fbf6ee] text-xs sm:text-sm font-medium">
+                        <i data-lucide="heart" class="w-3.5 h-3.5 text-[#d8b467]"></i>
+                        <span>6- Bulan Kebersamaan</span>
+                    </div>
+                    <span class="text-xs sm:text-sm text-[#5c494f] font-medium">Akhir Tahun 2026</span>
+                </div>
+
+                <!-- Judul & Nama Penerima -->
+                <div class="space-y-2 mb-6">
+                    <!-- [EDIT DI SINI]: Ganti nama penerima / panggilan teman terbaik Anda -->
+                    <p class="text-sm sm:text-base font-semibold text-[#7d5a1b]">Hai, Teman Terbaikku,</p>
+                    <h2 class="font-serif text-2xl sm:text-4xl font-bold leading-snug text-[#23191c]">
+                        Terima Kasih Telah Menjadi Teman Terbaik di Akhir Tahun Ini
+                    </h2>
+                </div>
+
+                <!-- [EDIT DI SINI]: Ubah isi surat ucapan terima kasih atas pertemanan 6+ bulan dan akhir tahun 2026 menuju 2027 -->
+                <div class="space-y-4 text-[#23191c] text-sm sm:text-base md:text-[17px] leading-relaxed">
+                    <p>
+                        Nggak terasa, sudah kurang lebih <strong>6 bulan</strong> kita saling mengenal lebih dekat dan melewati banyak hari bersama. Di tengah ramainya cerita sepanjang tahun 2026 ini, punya teman sebaik kamu adalah salah satu hal yang paling aku syukuri.
+                    </p>
+                    <p>
+                        Terima kasih sudah selalu mau mendengarkan, diajak bercanda tentang hal-hal kecil, dan membuat hari-hari terasa lebih ringan. Waktu enam bulan kurang ini terasa begitu berarti karena ada kamu yang menemani segala proses aku dan kerja keras aku oya terimaksih juga telah menjadi support sistem aku.
+                    </p>
+                    <p>
+                        maap juga bila aku keras kepala suka maksain buat chatan sama kamu selama ini, suka ngecewain kamu dan suka maksa ngasih barang (walaupun dari mom aku) maap ya aku minta maap sebesar besar nya.
+                    </p>
+                    <p>
+                        Sekarang kita sudah tiba di penghujung tahun 2026 dan bersiap menyambut tahun <strong>2027</strong>. Semoga di tahun yang baru nanti kamu selalu diberi kesehatan, dimudahkan dalam setiap langkah kamu, banyak kabar baik dalam hari hari kamu, dikabulkan semua do'a dan pertemanan kita terus hangat ke depannya.
+                    </p>
+                    <p>
+                        Aku ngomong kaya gini sekarang biar enak sama amit' takut ngga ke umuran jadi aku ngomong nya sekarang. oya sekang aku bebasin kamu mau ngapain aja, mau deket sama seseorang, mau ngejauh ngeblok aku silahkan gimana kamu aku ngga ada hak buat ngelarang atau ngga ngebolehin kamu dan aku nitip pesan kalo aku udah ngga ada lagi di hidup kamu lagi tolong banget jaga hadiah pemberian dari mom aku jangan di kasihin lagi ke orang lain ya aku nitip itu okeyy okeyy.
+                    </p>
+                </div>
+
+                <!-- GALERI KENANGAN (3 FOTO BER-CAPTION) -->
+                <section aria-label="Galeri Kenangan" class="mt-8 pt-7 border-t border-[#23191c]/15">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-[#23191c]">Galeri Kenangan</h3>
+                        <span class="text-xs font-medium text-[#5c494f]">2026</span>
+                    </div>
+
+                    <!--
+                        [GANTI FOTO KENANGAN DI SINI]:
+                        Isi atribut src langsung dengan nama file foto asli (1797091236872.jpg,
+                        Screenshot_20260922-232052.jpg, dan WA_1793709861798.jpeg) atau URL gambar
+                        online / path file yang dapat diakses browser HP penerima. Tidak menggunakan
+                        SVG atau gambar tiruan/pengganti isi foto agar foto asli tetap utuh.
+                    -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Foto 1 (1797091236872.jpg) -->
+                        <figure class="bg-[#f3ece0] rounded-2xl p-2.5 border border-[#23191c]/12 flex flex-col justify-between">
+                            <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#191215]">
+                                <!-- [EDIT DI SINI]: Masukkan URL gambar online atau path file untuk foto pertama -->
+                                <img src="https://i.ibb.co.com/fY29z3WG/1797091236872.jpg"
+                                     alt="11797091236872 — Momen gelap bareng"
+                                     class="w-full h-full object-cover">
+                            </div>
+                            <!-- [EDIT DI SINI]: Ubah caption foto pertama jika diperlukan -->
+                            <figcaption class="mt-2.5 px-1 text-xs sm:text-[13px] font-medium text-[#23191c] text-center leading-snug">
+                                Momen gelap bareng
+                            </figcaption>
+                        </figure>
+
+                        <!-- Foto 2 (Screenshot_20260922-232052.jpg) -->
+                        <figure class="bg-[#f3ece0] rounded-2xl p-2.5 border border-[#23191c]/12 flex flex-col justify-between">
+                            <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#191215]">
+                                <!-- [EDIT DI SINI]: Masukkan URL gambar online atau path file untuk foto kedua -->
+                                <img src="https://i.ibb.co.com/qhnm8Vz/Screenshot-20260922-232052.jpg"
+                                     alt="Screenshot-20260922-232052" — Teleponan larut malam (apriiiii)"
+                                     class="w-full h-full object-cover">
+                            </div>
+                            <!-- [EDIT DI SINI]: Ubah caption foto kedua jika diperlukan -->
+                            <figcaption class="mt-2.5 px-1 text-xs sm:text-[13px] font-medium text-[#23191c] text-center leading-snug">
+                                Teleponan larut malam (apriiiii)
+                            </figcaption>
+                        </figure>
+
+                        <!-- Foto 3 (WA_1793709861798.jpeg) -->
+                        <figure class="bg-[#f3ece0] rounded-2xl p-2.5 border border-[#23191c]/12 flex flex-col justify-between">
+                            <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#191215]">
+                                <!-- [EDIT DI SINI]: Masukkan URL gambar online atau path file untuk foto ketiga -->
+                                <img src="https://i.ibb.co.com/1YwxTMCH/IMG-20261103-193625-947.jpg"
+                                     alt="IMG-20261103-193625-947"— Pose bareng malam hari"
+                                     class="w-full h-full object-cover">
+                            </div>
+                            <!-- [EDIT DI SINI]: Ubah caption foto ketiga jika diperlukan -->
+                            <figcaption class="mt-2.5 px-1 text-xs sm:text-[13px] font-medium text-[#23191c] text-center leading-snug">
+                                Pose bareng malam hari
+                            </figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                <!-- Penutup & Nama Pengirim -->
+                <div class="mt-8 pt-6 border-t border-[#23191c]/15 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-[#5c494f] mb-1">Dengan penuh rasa terima kasih,</p>
+                        <!-- [EDIT DI SINI]: Ganti dengan nama Anda sebagai pengirim -->
+                        <p class="font-serif text-xl sm:text-2xl font-bold text-[#23191c]">Teman Terbaikmu - by Rafa (ica)</p>
+                    </div>
+
+                    <button type="button" onclick="closeEnvelope()"
+                        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#5c1824] hover:bg-[#46111b] text-[#fbf6ee] text-xs sm:text-sm font-medium transition-colors self-start sm:self-auto">
+                        <i data-lucide="mail" class="w-4 h-4 text-[#d8b467]"></i>
+                        <span>Tutup Amplop</span>
+                    </button>
+                </div>
+
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer Sederhana -->
+    <footer class="relative z-10 text-center py-4 px-4 text-xs text-[#d8b467]/75">
+        Ucapan Akhir Tahun 2026 &bull; Menuju 2027
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Buka dan tutup amplop interaktif
+        let isEnvelopeOpen = false;
+
+        function openEnvelope() {
+            if (isEnvelopeOpen) return;
+            isEnvelopeOpen = true;
+
+            const envelopeBox = document.getElementById('envelopeBox');
+            const envelopeStage = document.getElementById('envelopeStage');
+            const cardStage = document.getElementById('cardStage');
+
+            envelopeBox.classList.add('envelope-open');
+            launchSoftFireworks();
+
+            setTimeout(() => {
+                envelopeStage.classList.add('hidden');
+                cardStage.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 550);
+        }
+
+        function closeEnvelope() {
+            isEnvelopeOpen = false;
+            const envelopeBox = document.getElementById('envelopeBox');
+            const envelopeStage = document.getElementById('envelopeStage');
+            const cardStage = document.getElementById('cardStage');
+
+            cardStage.classList.add('hidden');
+            envelopeBox.classList.remove('envelope-open');
+            envelopeStage.classList.remove('hidden');
+        }
+
+        document.getElementById('envelopeBox').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openEnvelope();
+            }
+        });
+
+        // Partikel kembang api emas lembut di latar belakang
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+        let width = 0;
+        let height = 0;
+        let particles = [];
+
+        const goldColors = ['#d8b467', '#ebd296', '#fbf6ee', '#c79d48'];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        function spawnFirework(x, y, count = 26) {
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+                const speed = Math.random() * 2.4 + 0.7;
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 0.75,
+                    decay: Math.random() * 0.012 + 0.008,
+                    radius: Math.random() * 1.9 + 0.9,
+                    color: goldColors[Math.floor(Math.random() * goldColors.length)]
+                });
+            }
+        }
+
+        function launchSoftFireworks() {
+            if (width === 0 || height === 0) return;
+            spawnFirework(width * 0.25, height * 0.24, 26);
+            setTimeout(() => spawnFirework(width * 0.75, height * 0.22, 26), 220);
+            setTimeout(() => spawnFirework(width * 0.5, height * 0.18, 30), 440);
+        }
+
+        setInterval(() => {
+            if (document.hidden || width === 0) return;
+            const rx = width * (0.15 + Math.random() * 0.7);
+            const ry = height * (0.12 + Math.random() * 0.28);
+            spawnFirework(rx, ry, 18);
+        }, 5000);
+
+        function animateFireworks() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.022;
+                p.vx *= 0.988;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.alpha);
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animateFireworks);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function () {
+            resizeCanvas();
+            animateFireworks();
+        };
+    </script>
+</body>
+</html>
